@@ -1,7 +1,7 @@
 import {z} from 'zod';
 
 export const CollectionSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
+  name: z.string().min(1, 'Title is required'),
   description: z.string().optional(),
 });
 

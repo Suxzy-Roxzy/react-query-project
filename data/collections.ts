@@ -58,20 +58,26 @@ export const useGetCollection = (collection_id: string) => {
 // PUT
 // /api/v1/todos/collections/{collection_id}
 // Update Collection
-export const useUpdateCollection = (collection_id: string) => {
+export const useUpdateCollection = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (updatedCollection: UpdateCollectionInput) => {
+    mutationFn: async ({
+      updatedCollection,
+      collection_id,
+    }: {
+      updatedCollection: UpdateCollectionInput;
+      collection_id: string;
+    }) => {
       const response = await AxiosInstance.put(
         `/api/v1/todos/collections/${collection_id}`,
         updatedCollection
       );
       return response.data;
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["collections"] });
       queryClient.invalidateQueries({
-        queryKey: ["collection", collection_id],
+        queryKey: ["collection", variables.collection_id],
       });
     },
   });
@@ -80,10 +86,10 @@ export const useUpdateCollection = (collection_id: string) => {
 // DELETE
 // /api/v1/todos/collections/{collection_id}
 // Delete Collection
-export const useDeleteCollection = (collection_id: string) => {
+export const useDeleteCollection = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (collection_id: string) => {
       const response = await AxiosInstance.delete(
         `/api/v1/todos/collections/${collection_id}`
       );

@@ -17,7 +17,7 @@ import { Todo, TodoWithCollection } from "@/types/todo";
 // GET
 // /api/v1/todos/
 // Get All Todos
-export const getTodos = () => {
+export const useGetTodos = () => {
   return useQuery({
     queryKey: ["todos"],
     queryFn: async (): Promise<TodoWithCollection[]> => {
@@ -49,7 +49,7 @@ export const useGetTodosbyCollection = (collection_id: string) => {
 export const useCreateTodo = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (newTodo: CreateCollectionInput) => {
+    mutationFn: async (newTodo: CreateTodoInput) => {
       const response = await AxiosInstance.post("/api/v1/todos/", newTodo);
       return response.data;
     },
@@ -77,7 +77,7 @@ export const useGetTodo = (todo_id: string) => {
 // PUT
 // /api/v1/todos/{todo_id}
 // Update Todo
-export const useUpdateTodo = (todo_id: string) => {
+export const useUpdateTodo = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({
@@ -95,7 +95,7 @@ export const useUpdateTodo = (todo_id: string) => {
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["todos"] });
-      queryClient.invalidateQueries({ queryKey: ["todo", todo_id] });
+      queryClient.invalidateQueries({ queryKey: ["todo", variables.todo_id] });
       if (variables.updatedTodo.collection_id) {
         queryClient.invalidateQueries({
           queryKey: ["todos", variables.updatedTodo.collection_id],
@@ -108,7 +108,7 @@ export const useUpdateTodo = (todo_id: string) => {
 // DELETE
 // /api/v1/todos/{todo_id}
 // Delete Todo
-export const useDeleteTodo = (todo_id: string) => {
+export const useDeleteTodo = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (todo_id: string) => {
